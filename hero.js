@@ -9,6 +9,8 @@
   const ctx = canvas.getContext('2d');
   const cursor = document.getElementById('custom-cursor');
   const chapter = document.getElementById('chapter-copy');
+  const selector = document.getElementById('world-selector');
+  const chapterFrames = Array.from(orb.querySelectorAll('.chapter-world'));
   const actions = document.getElementById('opening-actions');
   const heading = document.getElementById('opening-copy');
   const cue = document.getElementById('scroll-cue');
@@ -53,10 +55,10 @@
     const p=progress, shift=smooth(.08,.88,p), second=smooth(.53,.93,p);
     const open=1-smooth(.08,.42,p), galaxy=smooth(.22,.77,p);
     set('--open-opacity',open); set('--chapter-opacity',second); set('--galaxy',galaxy);
-    set('--moon-opacity',1-smooth(.22,.85,p)*.83); // Lunar position never moves; only light fades.
-    set('--orb-left',`${50+(mobile.matches?0:21)*shift}%`);
-    set('--orb-top',`${(mobile.matches?51:63)+(mobile.matches?-21:-10)*shift}%`);
-    set('--orb-scale',1+(mobile.matches?.13:.75)*shift);
+    set('--moon-opacity',1-smooth(.22,.85,p)*.35); // Lunar position never moves; only light fades.
+    set('--orb-left',`${50+(mobile.matches?0:10)*shift}%`);
+    set('--orb-top',`${(mobile.matches?51:63)+(mobile.matches?-21:-11)*shift}%`);
+    set('--orb-scale',1+(mobile.matches?.20:.88)*shift);
     set('--px',`${sx*10}px`);set('--py',`${sy*7}px`);
     set('--tilt-x',`${-sy*(1-shift)*2.5}deg`);set('--tilt-y',`${sx*(1-shift)*3.5}deg`);
     if(p>.15) wanted=0;
@@ -65,6 +67,7 @@
     orb.style.setProperty('--reveal-x',`${rx}%`);orb.style.setProperty('--reveal-y',`${ry}%`);
     orb.classList.toggle('revealing',reveal>1 && p<.15);
     const active=p>.64;
+    selector.inert=!active; selector.setAttribute('aria-hidden',String(!active));
     chapter.inert=!active;chapter.setAttribute('aria-hidden',String(!active));
     actions.inert=open<.2; actions.setAttribute('aria-hidden',String(open<.2));
     heading.setAttribute('aria-hidden',String(open<.2));
@@ -74,6 +77,27 @@
     cue.href=active?'#journey':'#chapter-two';
     document.getElementById('cue-text').textContent=active?'Explore the destinations':'Scroll to discover';
 
+  }
+  const worldStories = {
+    living: ['Discover worlds\nbeyond the ordinary', 'From the first signs of life to the vastness of the cosmos, discover the extraordinary worlds that inspire our night expeditions.'],
+    ocean: ['Beneath the surface', 'Life thrives in hidden worlds. Discover the wonder of Earth’s natural rhythms and the mysteries that emerge after dark.'],
+    planets: ['Beyond our horizon', 'Look up from Earth. Our guided astronomy experiences bring distant planets and the night sky a little closer.'],
+    galaxy: ['Into the infinite', 'Millions of distant stars fill the darkness. Follow the Milky Way through our stargazing and night-photography experiences.']
+  };
+  for (const button of selector.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const scene = button.dataset.scene;
+      for (const image of chapterFrames) image.classList.toggle('is-selected', image.dataset.scene === scene);
+      for (const control of selector.querySelectorAll('button')) {
+        const active = control === button;
+        control.classList.toggle('is-active', active);
+        control.setAttribute('aria-pressed', String(active));
+      }
+      document.getElementById('journey-headline').textContent = worldStories[scene][0];
+      document.getElementById('journey-description').textContent = worldStories[scene][1];
+      const copy = document.getElementById('chapter-narrative');
+      copy.classList.remove('world-enter'); void copy.offsetWidth; copy.classList.add('world-enter');
+    });
   }
   function tick(now) {
     frame=0; if(!visible||document.hidden)return;

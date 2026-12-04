@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="hero.js" defer></script>
+  <script src="destinations.js" defer></script>
 </head>
 <body class="home-page">
   <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span></span></div>
@@ -40,6 +41,11 @@
         </div>
         <div class="orb-stage">
           <div class="orb-position" id="orb-position">
+            <svg class="celestial-orbit" viewBox="0 0 600 600" aria-hidden="true">
+              <defs><linearGradient id="orbit-metal"><stop stop-color="#b8b9b4" stop-opacity=".1"/><stop offset=".5" stop-color="#e6e3d9" stop-opacity=".65"/><stop offset="1" stop-color="#b8b9b4" stop-opacity=".1"/></linearGradient></defs>
+              <ellipse cx="300" cy="300" rx="294" ry="132" transform="rotate(-28 300 300)" fill="none" stroke="url(#orbit-metal)" stroke-width=".8"/>
+              <circle class="orbit-satellite" cx="0" cy="0" r="2.2" fill="#fff8de"/>
+            </svg>
             <div class="orb-float">
               <button type="button" class="orb-control" id="orb-control" aria-label="Explore another world. Current world: A living seedling.">
                 <span class="orb-gallery" aria-hidden="true">
@@ -52,7 +58,12 @@
                   <img class="orb-image world-frame" data-world="solar" data-label="An artistic miniature solar system" src="assets/images/sphere-solar.webp" alt="" width="900" height="900" decoding="async">
                 </span>
                 <img class="orb-image world-preview" id="orb-preview" src="assets/images/sphere-city.webp" alt="" width="900" height="900" decoding="async">
-                <img class="orb-image galaxy" src="assets/images/sphere-galaxy.webp" alt="" width="900" height="900" decoding="async">
+                <span class="chapter-worlds" aria-hidden="true">
+                  <img class="orb-image chapter-world is-selected" data-scene="living" src="assets/images/sphere-journey.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image chapter-world" data-scene="ocean" src="assets/images/sphere-ocean.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image chapter-world" data-scene="planets" src="assets/images/sphere-solar.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image chapter-world" data-scene="galaxy" src="assets/images/sphere-galaxy.webp" alt="" width="900" height="900" decoding="async">
+                </span>
                 <span class="scan-glow" aria-hidden="true"></span>
               </button>
               <span class="sr-only" id="world-status" aria-live="polite">A living seedling</span>
@@ -64,28 +75,61 @@
           <div class="opening-cta"><a class="primary-action orbit-button" href="planner.html"><span>Explore the Experience</span><span aria-hidden="true">↗</span></a><a class="story-action" href="#chapter-two"><span class="play-icon" aria-hidden="true"></span><span>Discover the story</span></a></div>
         </div>
         <div class="chapter-two" id="chapter-copy" aria-hidden="true" inert>
-          <p class="eyebrow">02 / INTO THE UNKNOWN</p>
-          <h2>THE EXTRAORDINARY<br>BEGINS AFTER DARK.</h2>
-          <p>Leave the familiar behind. Discover dark skies, moonlit landscapes and the quiet wonder of the natural world.</p>
-          <a class="primary-action orbit-button" href="planner.html"><span>Plan your expedition</span><span aria-hidden="true">↗</span></a>
+          <p class="eyebrow chapter-kicker">02 / JOURNEY BEYOND <span></span></p>
+          <div class="chapter-narrative" id="chapter-narrative" aria-live="polite">
+            <h2 id="journey-headline">Discover worlds
+beyond the ordinary</h2>
+            <p id="journey-description">From the first signs of life to the vastness of the cosmos, discover the extraordinary worlds that inspire our night expeditions.</p>
+          </div>
+          <a class="primary-action orbit-button" href="#expedition-index"><span>Explore destinations</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="world-selector" id="world-selector" role="group" aria-label="Explore four worlds" inert aria-hidden="true">
+          <button type="button" data-scene="living" class="world-select is-active" aria-label="Living worlds" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39V23M24 28C9 29 6 17 6 8c10 0 19 3 18 16M24 24c0-12 9-16 18-16 0 12-5 19-18 20"/></svg><span>Life</span></button>
+          <button type="button" data-scene="ocean" class="world-select" aria-label="Ocean worlds" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 17q5 4 10-2t10 0 10 0 10 0M4 25q5 4 10-2t10 0 10 0 10 0M4 33q5 4 10-2t10 0 10 0 10 0"/></svg><span>Ocean</span></button>
+          <button type="button" data-scene="planets" class="world-select" aria-label="Planetary worlds" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13"/><ellipse cx="24" cy="24" rx="23" ry="7" transform="rotate(-35 24 24)"/></svg><span>Planets</span></button>
+          <button type="button" data-scene="galaxy" class="world-select" aria-label="Deep space" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l4 17 17 4-17 4-4 17-4-17-17-4 17-4zM36 5v8M32 9h8"/></svg><span>Cosmos</span></button>
         </div>
         <div class="chapter-index" aria-hidden="true"><span id="chapter-number">01</span><span class="index-track"><i id="index-progress"></i></span><span>02</span></div>
         <a class="scroll-cue" id="scroll-cue" href="#chapter-two"><span id="cue-text">Scroll to discover</span><i aria-hidden="true"></i></a>
       </div>
       <div id="chapter-two" class="chapter-anchor" aria-hidden="true"></div>
     </section>
-    <section class="journey" id="journey" aria-labelledby="journey-title">
-      <p class="eyebrow">01 / THE ORIGIN</p>
-      <h2 id="journey-title">The extraordinary<br>begins after dark.</h2>
-      <p class="intro">Beyond Earth is a night-expedition travel agency. Explore stargazing, guided adventures and nocturnal nature experiences. Select tours, calculate a quotation, compare your budget and submit a booking request.</p>
-      <dl class="summary" aria-label="Catalogue summary">
-        <div><dt>Available experiences</dt><dd id="tour-count">—</dd></div>
-        <div><dt>Lowest price</dt><dd id="lowest-price">—</dd></div>
-        <div><dt>Highest price</dt><dd id="highest-price">—</dd></div>
-      </dl>
-      <p class="js-note">The interactive planner requires JavaScript. If scripting is unavailable, contact Beyond Earth through your course project representative for assistance.</p>
-      <p class="phase-note">Hero review · Booking tools will be developed after the visual direction is approved.</p>
-      <a class="primary-action" href="planner.html">Plan your journey</a>
+    <section class="destination-section" id="journey" aria-labelledby="journey-title">
+      <div class="destination-scene" id="destination-scene">
+        <div class="destination-landscape" aria-hidden="true"></div>
+        <div class="destination-shade" aria-hidden="true"></div>
+        <div class="destination-content">
+          <div class="destination-topline"><span>03 / THE WORLD AFTER DARK</span><span>BEYOND EARTH &nbsp; / &nbsp; FIELD NOTES</span></div>
+          <div class="destination-copy" data-reveal>
+            <p class="eyebrow">THE NIGHT IS A WORLD OF ITS OWN.</p>
+            <h2 id="journey-title"><span>LOOK</span><span>BEYOND.</span></h2>
+            <p class="destination-intro">You don't need to leave Earth to discover another world. Follow the stars, walk beneath the moon, and experience the familiar in an extraordinary new light.</p>
+            <a class="primary-action orbit-button" href="#expedition-index"><span>Discover our expeditions</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="destination-bottomline"><span>01 / NIGHTSCAPES</span><span class="landscape-caption">A concept landscape &nbsp;·&nbsp; Desert beneath the Milky Way</span></div>
+        </div>
+      </div>
+      <div class="expedition-index" id="expedition-index">
+        <div class="index-heading" data-reveal><p class="eyebrow">THE EXPEDITION INDEX</p><h3>Find your kind of night.</h3><p>Three ways to explore the world after dark. Choose a collection to discover guided experiences, then build your own trip and budget in the planner.</p></div>
+        <div class="expedition-browser" data-reveal>
+          <div class="collection-menu" role="group" aria-label="Expedition collections">
+            <button class="collection-button is-active" type="button" data-category="Astronomy" aria-pressed="true"><span class="collection-number">01</span><span>Astronomy<small>Follow the stars</small></span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+            <button class="collection-button" type="button" data-category="Adventure" aria-pressed="false"><span class="collection-number">02</span><span>Adventure<small>Go a little further</small></span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+            <button class="collection-button" type="button" data-category="Nature" aria-pressed="false"><span class="collection-number">03</span><span>Nature<small>Meet the living night</small></span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <div class="collection-detail" id="collection-detail">
+            <div class="collection-label"><span id="collection-title">ASTRONOMY</span><span id="collection-count" aria-live="polite"></span></div>
+            <ul class="tour-list" id="destination-tours" aria-live="polite"></ul>
+            <a class="primary-action orbit-button" href="planner.html"><span>Build your expedition</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <dl class="summary destination-summary" aria-label="Catalogue summary" data-reveal>
+          <div><dt>Available experiences</dt><dd id="tour-count">—</dd></div>
+          <div><dt>Lowest price</dt><dd id="lowest-price">—</dd></div>
+          <div><dt>Highest price</dt><dd id="highest-price">—</dd></div>
+        </dl>
+        <p class="js-note">The interactive planner requires JavaScript. If scripting is unavailable, contact Beyond Earth through your course project representative for assistance.</p>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><span>BEYOND EARTH / CONCEPT TRAVEL AGENCY</span><a href="#hero">Back to top ↑</a></footer>
