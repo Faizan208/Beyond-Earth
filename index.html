@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="Beyond Earth — extraordinary guided night expeditions, stargazing and nature experiences.">
+  <title>Beyond Earth — The extraordinary begins after dark</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="hero.js" defer></script>
+</head>
+<body class="home-page">
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="cinematic-timeline" id="hero" aria-labelledby="hero-title">
+      <div class="hero" id="cinematic-stage">
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Beyond Earth home"><span>Beyond Earth</span><i aria-hidden="true"></i></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#chapter-two">Journey</a>
+      <a href="planner.html">Planner</a>
+      <a href="registration.html">Booking</a>
+      <!-- Required inline JavaScript event handler; no second listener on this button. -->
+      <button class="begin-button" type="button" onclick="alert('Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')">Begin</button>
+    </nav>
+  </header>
+        <div class="scene" aria-hidden="true">
+          <div class="space-layer"></div>
+          <canvas id="stars"></canvas>
+          <img class="moon-layer" src="assets/images/moon.webp" alt="" width="1095" height="147" fetchpriority="high">
+          <div class="vignette"></div>
+        </div>
+        <div class="hero-heading" id="opening-copy">
+          <h1 id="hero-title">BEYOND EARTH</h1>
+          <p class="hero-subtitle">A THRIVING UNIVERSE OF PLANT LIFE</p>
+        </div>
+        <div class="orb-stage">
+          <div class="orb-position" id="orb-position">
+            <div class="orb-float">
+              <button type="button" class="orb-control" id="orb-control" aria-label="Explore another world. Current world: A living seedling.">
+                <span class="orb-gallery" aria-hidden="true">
+                  <img class="orb-image world-frame is-current" data-world="plant" data-label="A living seedling" src="assets/images/sphere.webp" alt="" width="900" height="900" fetchpriority="high">
+                  <img class="orb-image world-frame" data-world="city" data-label="A futuristic civilization" src="assets/images/sphere-city.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image world-frame" data-world="forest" data-label="A lush forest" src="assets/images/sphere-forest.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image world-frame" data-world="ocean" data-label="An underwater coral ecosystem" src="assets/images/sphere-ocean.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image world-frame" data-world="mars" data-label="An imagined Mars habitat" src="assets/images/sphere-mars.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image world-frame" data-world="jupiter" data-label="Jupiter and its moons" src="assets/images/sphere-jupiter.webp" alt="" width="900" height="900" decoding="async">
+                  <img class="orb-image world-frame" data-world="solar" data-label="An artistic miniature solar system" src="assets/images/sphere-solar.webp" alt="" width="900" height="900" decoding="async">
+                </span>
+                <img class="orb-image world-preview" id="orb-preview" src="assets/images/sphere-city.webp" alt="" width="900" height="900" decoding="async">
+                <img class="orb-image galaxy" src="assets/images/sphere-galaxy.webp" alt="" width="900" height="900" decoding="async">
+                <span class="scan-glow" aria-hidden="true"></span>
+              </button>
+              <span class="sr-only" id="world-status" aria-live="polite">A living seedling</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-actions" id="opening-actions">
+          <div class="opening-editorial"><span class="eyebrow">01 / THE ORIGIN</span><p>Every extraordinary journey begins with a little wonder.</p></div>
+          <div class="opening-cta"><a class="primary-action orbit-button" href="planner.html"><span>Explore the Experience</span><span aria-hidden="true">↗</span></a><a class="story-action" href="#chapter-two"><span class="play-icon" aria-hidden="true"></span><span>Discover the story</span></a></div>
+        </div>
+        <div class="chapter-two" id="chapter-copy" aria-hidden="true" inert>
+          <p class="eyebrow">02 / INTO THE UNKNOWN</p>
+          <h2>THE EXTRAORDINARY<br>BEGINS AFTER DARK.</h2>
+          <p>Leave the familiar behind. Discover dark skies, moonlit landscapes and the quiet wonder of the natural world.</p>
+          <a class="primary-action orbit-button" href="planner.html"><span>Plan your expedition</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chapter-index" aria-hidden="true"><span id="chapter-number">01</span><span class="index-track"><i id="index-progress"></i></span><span>02</span></div>
+        <a class="scroll-cue" id="scroll-cue" href="#chapter-two"><span id="cue-text">Scroll to discover</span><i aria-hidden="true"></i></a>
+      </div>
+      <div id="chapter-two" class="chapter-anchor" aria-hidden="true"></div>
+    </section>
+    <section class="journey" id="journey" aria-labelledby="journey-title">
+      <p class="eyebrow">01 / THE ORIGIN</p>
+      <h2 id="journey-title">The extraordinary<br>begins after dark.</h2>
+      <p class="intro">Beyond Earth is a night-expedition travel agency. Explore stargazing, guided adventures and nocturnal nature experiences. Select tours, calculate a quotation, compare your budget and submit a booking request.</p>
+      <dl class="summary" aria-label="Catalogue summary">
+        <div><dt>Available experiences</dt><dd id="tour-count">—</dd></div>
+        <div><dt>Lowest price</dt><dd id="lowest-price">—</dd></div>
+        <div><dt>Highest price</dt><dd id="highest-price">—</dd></div>
+      </dl>
+      <p class="js-note">The interactive planner requires JavaScript. If scripting is unavailable, contact Beyond Earth through your course project representative for assistance.</p>
+      <p class="phase-note">Hero review · Booking tools will be developed after the visual direction is approved.</p>
+      <a class="primary-action" href="planner.html">Plan your journey</a>
+    </section>
+  </main>
+  <footer class="site-footer"><span>BEYOND EARTH / CONCEPT TRAVEL AGENCY</span><a href="#hero">Back to top ↑</a></footer>
+  <!-- Required embedded JavaScript for home summary calculations. -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let lowest = Infinity;
+      let highest = 0;
+      for (const tour of tours) {
+        lowest = Math.min(lowest, tour.price);
+        highest = Math.max(highest, tour.price);
+      }
+      document.getElementById('tour-count').textContent = String(tours.length);
+      document.getElementById('lowest-price').textContent = tours.length ? 'PKR ' + lowest.toLocaleString('en-PK') : 'PKR 0';
+      document.getElementById('highest-price').textContent = 'PKR ' + highest.toLocaleString('en-PK');
+    });
+  </script>
+</body>
+</html>
