@@ -25,3 +25,7 @@ Extract the entire project and open `index.html` in a browser. No dependencies, 
 AI was used to assist with creative direction, generated imagery, implementation, debugging, and preparation of verification documentation. The supplied code and automated browser results were generated or checked with AI assistance. The student should independently inspect and adapt the application, write initial pseudocode and manual quotations, and record their own verification and modifications. Do not claim independent authorship of generated material or claim to have performed tests that are still pending. The student must be able to trace calculations, explain the DOM updates, and perform an unseen change without AI assistance.
 
 See `TESTING.md`, `DESIGN-NOTE.md`, `DEVELOPMENT.md`, `DOM-TREE.md`, `SUBMISSION.md` and the `evidence/` folder. The development history is reconstructed from saved versions; it is not a record of independent student commits. Replace the sample contact only if a genuine organization contact is available.
+
+### Final revision notes
+
+Click **Welcome** in the Home header for the native alert, **Clear plan** for the native confirmation, or **Submit request** with valid booking details for the native success alert. The footer is shared by all three pages; focus rings were removed while non-border keyboard cues and error borders remain.

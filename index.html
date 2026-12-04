@@ -11,7 +11,7 @@
   <script src="hero.js" defer></script>
   <script src="destinations.js" defer></script>
 </head>
-<body class="home-page">
+<body id="top" class="home-page">
   <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -26,7 +26,7 @@
       <a href="planner.html">Planner</a>
       <a href="registration.html">Booking</a>
       <!-- Required inline JavaScript event handler; no second listener on this button. -->
-      <button class="begin-button" type="button" onclick="alert('Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')">Welcome</button>
+      <button class="begin-button welcome-action" id="welcome-button" type="button" onclick="alert('Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')">Welcome</button>
     </nav>
   </header>
         <div class="scene" aria-hidden="true">
@@ -143,9 +143,14 @@ beyond the ordinary</h2>
       </div>
     </section>
   </main>
-  <footer class="final-footer clean-footer" id="contact">
-<div class="footer-simple"><a class="footer-top" href="#hero">↑ Back to top</a><a class="wordmark" href="index.html"><span>Beyond Earth</span><i aria-hidden="true"></i></a><a href="planner.html">Plan your trip ↗</a></div>
-<p class="js-note">The trip planner requires JavaScript. If unavailable, contact <a href="mailto:bookings@beyondearth.example">bookings@beyondearth.example</a> (sample contact).</p></footer>
+  <footer class="be-footer final-footer" id="contact">
+  <div class="be-footer-main">
+    <div class="be-footer-brand"><a href="index.html" class="be-footer-name">BEYOND EARTH<span aria-hidden="true">.</span></a><p>The extraordinary begins after dark.</p></div>
+    <nav class="be-footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="planner.html">Planner</a><a href="registration.html">Booking</a></nav>
+    <a class="be-footer-cta" href="planner.html">Plan a journey <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="be-footer-bottom"><a class="be-footer-top" href="#top"><span aria-hidden="true">↑</span> Back to top</a><small>© 2026 Beyond Earth</small><p class="be-js-note">Planner requires JavaScript. If disabled, contact <a href="mailto:bookings@beyondearth.example">bookings@beyondearth.example</a> (sample address).</p></div>
+</footer>
   <!-- Required embedded JavaScript for home summary calculations. -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {

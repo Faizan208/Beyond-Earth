@@ -1,6 +1,6 @@
-# Testing report — Beyond Earth (minimal release)
+# Testing report — Beyond Earth (final polish)
 
-**45/45 recorded Chromium checks passed.**
+**45/45 regression checks and 9/9 final-polish checks passed in Chromium.**
 
 Desktop 1366 × 768 and mobile 390 × 844, reduced motion. The browser policy blocked real local and intercepted HTTP navigation; the test runner embedded the exact source and assets. Actual PDF downloads were captured and opened with Poppler. The generated itinerary query string was supplied to the registration script during the handoff test. No real bookings were made.
 
@@ -38,13 +38,13 @@ Desktop 1366 × 768 and mobile 390 × 844, reduced motion. The browser policy bl
 | Cancel clear preserves plan | 3 | 3 | PASS |
 | Accept clear | PKR 0.00 | PKR 0.00 | PASS |
 | Empty plan zero budget | Exactly on budget | Exactly on budget · PKR 0.00 remaining. | PASS |
-| Quote PDF download | BE-Q token and valid PDF header | BE-Q-L73H26ZHAV.pdf | PASS |
+| Quote PDF download | BE-Q token and valid PDF header | BE-Q-79ADYZUFUM.pdf | PASS |
 | Plan handoff (simulated URL parameter) | BE101 and 14,150 | Desert Stargazing × 2; ; Lunar Observation × 1; ; Night Wildlife Walk × 1; ; PKR 14,150.00 | PASS |
 | 11. Invalid form and past date | 7 errors and no confirmation | ['Enter your full name.', 'Enter a valid email address.', 'Enter a whole-number age between 16 and 65.', 'Choose today or a future date.', 'Select an expedition.', 'Choose a travel arrangement.', 'Select at least one preference.'] | PASS |
 | Live comment count | 21 / 200 | 21 / 200 | PASS |
-| Booking success native alert | alert with BE-R token | [('alert', 'Your booking request is ready. Reference: BE-R-6XT2DO8DMB\nDownload your receipt to keep a copy.')] | PASS |
+| Booking success native alert | alert with BE-R token | [('alert', 'Your booking request is ready. Reference: BE-R-0LF04YN6VP\nDownload your receipt to keep a copy.')] | PASS |
 | 12a. Valid submission | Visible confirmation; literal comment | Full name; Sample Traveler; Email; traveler@example.com; Age; 16; Date; 2099-12-15; Expedition; Desert Stargazing; Arrangement; Group; Preferences; Guided transport; Comments; &lt;b&gt;Sample request&lt;/b&gt; | PASS |
-| Request PDF download | BE-R token and valid PDF header | BE-R-6XT2DO8DMB.pdf | PASS |
+| Request PDF download | BE-R token and valid PDF header | BE-R-0LF04YN6VP.pdf | PASS |
 | 12b. Reset | Hidden confirmation, 0 count, cleared errors | [False, '0 / 200'] | PASS |
 | Mobile width index.html | No horizontal overflow | {'scroll': 390, 'view': 390} | PASS |
 | Mobile width planner.html | No horizontal overflow | {'scroll': 390, 'view': 390} | PASS |
@@ -72,3 +72,7 @@ These are assistant-computed reference comparisons. The student must independent
 ## Receipt verification
 
 Both PDF files were downloaded through the browser and successfully opened and rendered with Poppler. The sample files use dummy details. Canvas-based PDFs are rasterized, not searchable text. The reference tokens are local random identifiers and are not server-side reservation numbers.
+
+## Final polish checks
+
+The additional checks verified the visible Welcome button, unchanged input borders and no focus outline on search and booking name fields, and footer navigation plus left-positioned Back to Top across all three pages. All nine passed. See `polish-checks.json`. Direct local file navigation was blocked; the tested page used the embedded source and assets.

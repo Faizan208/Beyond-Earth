@@ -9,7 +9,7 @@
   <script src="receipts.js" defer></script>
   <script src="planner.js" defer></script>
 </head>
-<body class="application-page expedition-planner minimal-app">
+<body id="top" class="application-page expedition-planner minimal-app">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="wordmark" href="index.html"><span>Beyond Earth</span><i aria-hidden="true"></i></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="planner.html" aria-current="page">Planner</a><a href="registration.html">Booking</a></nav></header>
 <main id="main" class="app-main clean-planner">
@@ -22,7 +22,7 @@
       <div id="catalogue" class="clean-cards"></div>
     </section>
     <section class="plan-panel clean-quote" id="itinerary" aria-labelledby="plan-heading">
-      <div class="clean-quote-head"><h2 id="plan-heading">Your plan</h2><button type="button" class="quiet-button" id="clear-plan">Clear</button></div>
+      <div class="clean-quote-head"><h2 id="plan-heading">Your plan</h2><button type="button" class="quiet-button" id="clear-plan">Clear plan</button></div>
       <p class="micro"><span id="distinct">0</span> selected experiences</p><div id="selected-items"></div><p id="plan-message" role="status" class="feedback"></p>
       <dl class="quotation"><div><dt>Subtotal</dt><dd id="subtotal">PKR 0.00</dd></div><div><dt>Discount (10%)</dt><dd id="discount">PKR 0.00</dd></div><div><dt>Service charge</dt><dd id="service">PKR 0.00</dd></div><div class="clean-total"><dt>Total</dt><dd id="total">PKR 0.00</dd></div></dl>
       <div class="budget-block"><label for="budget">Your budget (PKR)</label><input id="budget" type="number" min="0" step="0.01" placeholder="Enter amount"><div class="budget-track" aria-hidden="true"><span id="budget-fill"></span></div><p id="budget-result" class="feedback" role="status"></p></div>
@@ -31,6 +31,13 @@
     </section>
   </div>
 </main>
-<footer class="site-footer"><span>Beyond Earth</span><a href="index.html">Return home ↑</a></footer>
+<footer class="be-footer">
+  <div class="be-footer-main">
+    <div class="be-footer-brand"><a href="index.html" class="be-footer-name">BEYOND EARTH<span aria-hidden="true">.</span></a><p>The extraordinary begins after dark.</p></div>
+    <nav class="be-footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="planner.html">Planner</a><a href="registration.html">Booking</a></nav>
+    <a class="be-footer-cta" href="planner.html">Plan a journey <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="be-footer-bottom"><a class="be-footer-top" href="#top"><span aria-hidden="true">↑</span> Back to top</a><small>© 2026 Beyond Earth</small></div>
+</footer>
 </body>
 </html>

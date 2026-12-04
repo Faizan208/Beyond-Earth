@@ -1,0 +1,73 @@
+{
+  "mode": "embedded source",
+  "results": [
+    {
+      "check": "Visible welcome button triggers alert",
+      "pass": true,
+      "actual": [
+        [
+          "alert",
+          "Welcome to Beyond Earth! Explore our night expeditions and plan your journey."
+        ]
+      ]
+    },
+    {
+      "check": "Search focus no extra border or outline",
+      "pass": true,
+      "actual": {
+        "border": "rgb(68, 76, 71)",
+        "outline": "none"
+      }
+    },
+    {
+      "check": "Booking input focus no extra border or outline",
+      "pass": true,
+      "actual": {
+        "border": "rgb(61, 72, 62)",
+        "outline": "none"
+      }
+    },
+    {
+      "check": "index.html footer links",
+      "pass": true,
+      "actual": [
+        "Home",
+        "Planner",
+        "Booking"
+      ]
+    },
+    {
+      "check": "index.html back to top on left",
+      "pass": true,
+      "actual": 95.609375
+    },
+    {
+      "check": "planner.html footer links",
+      "pass": true,
+      "actual": [
+        "Home",
+        "Planner",
+        "Booking"
+      ]
+    },
+    {
+      "check": "planner.html back to top on left",
+      "pass": true,
+      "actual": 95.609375
+    },
+    {
+      "check": "registration.html footer links",
+      "pass": true,
+      "actual": [
+        "Home",
+        "Planner",
+        "Booking"
+      ]
+    },
+    {
+      "check": "registration.html back to top on left",
+      "pass": true,
+      "actual": 95.609375
+    }
+  ]
+}
