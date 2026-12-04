@@ -30,3 +30,5 @@ Saved revisions are committed into a reconstructed Git history if the included `
 ## Stage 5 — Expedition desk refinement
 
 The prior planner was rejected in design review because it felt like a generic application form. Replaced the masthead and catalogue composition with numbered editorial rows and an accessible silver quotation ticket. Moved the budget near the live total, added a utilization meter and mirrored feedback beside the catalogue. Initial desktop preview placed the first tour too low; compacted the masthead and spacing, then reran the existing regression checks. The other pages and core calculation rules were retained. The actual HTML structure is reflected in the revised DOM tree. Design references: IceTour by Volha (Dribbble), and Pinterest's flight ticket layout guidance; no third-party template or image was copied.
+
+An intermediate test missed the remove action and caused downstream discount and count failures. Reserved live-feedback space and disabled scroll anchoring on the quotation; subsequent regression passed all 39 checks. The underlying arithmetic and constraints were not changed.

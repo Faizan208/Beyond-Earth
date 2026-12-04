@@ -61,3 +61,7 @@ These are assistant-computed reference comparisons. The student must independent
 - Second browser, real local-file navigation, normal-motion quality, direct touch hardware and live GitHub Pages checks are pending. Do not record these as passed until tested.
 - Run the standalone loop example in the browser console; syntax and output were checked using Node during development only.
 - Final scripts use no Node dependencies, external libraries or server.
+
+## Planner redesign regression
+
+The original 39-check suite was rerun after the Expedition Desk redesign. An intermediate run missed a remove click, causing three dependent assertions to fail. Reserved live-feedback space and disabled quotation-panel scroll anchoring to reduce layout movement; the subsequent full run passed all 39 checks. The budget meter is supplemental; the numeric comparison remains authoritative. Updated screenshots are in `evidence/05-planner.png` and `evidence/mobile-planner.png`.

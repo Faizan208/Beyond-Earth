@@ -98,14 +98,14 @@
   [
     "6. Discount removed",
     "PKR 0.00",
-    "PKR 1,550.00",
-    "FAIL"
+    "PKR 0.00",
+    "PASS"
   ],
   [
     "7. Trim, case, combined filters",
     "One BE101, plan still has 2",
-    "[1, '3']",
-    "FAIL"
+    "[1, '2']",
+    "PASS"
   ],
   [
     "8. No results",
@@ -128,7 +128,7 @@
   [
     "10. Budget '0'",
     "Over budget",
-    "Over budget \u00b7 PKR 14,150.00 exceeded.",
+    "Over budget \u00b7 PKR 12,700.00 exceeded.",
     "PASS"
   ],
   [
@@ -140,7 +140,7 @@
   [
     "10. Budget '99999'",
     "Within budget",
-    "Within budget \u00b7 PKR 85,849.00 remaining.",
+    "Within budget \u00b7 PKR 87,299.00 remaining.",
     "PASS"
   ],
   [
@@ -164,8 +164,8 @@
   [
     "Cancel clear preserves plan",
     "3",
-    "4",
-    "FAIL"
+    "3",
+    "PASS"
   ],
   [
     "Accept clear",

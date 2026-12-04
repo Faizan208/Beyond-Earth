@@ -325,3 +325,8 @@ h1 { margin: 0; font: 700 clamp(92px,19.5vh,220px)/.83 Arial, Helvetica,sans-ser
 @media(prefers-reduced-motion:reduce){.planner-mast-image img,.budget-track span{transition:none;}.planner-mast-image:hover img{transform:none;}}
 /* Keep tour selection close to the fold on typical laptop screens. */
 @media(min-width:861px){.expedition-planner .planner-main{padding-top:22px;}.planner-masthead{padding-bottom:19px;gap:34px;}.planner-mast-copy{padding:0;}.expedition-planner #planner-title{font-size:clamp(48px,4.7vw,74px);margin-bottom:12px;}.planner-mast-copy .planner-kicker{margin-bottom:10px;}.planner-mast-copy>p:not(.planner-kicker){font-size:12px;}.quote-jump{margin-top:11px;}.planner-mast-image{min-height:194px;}.planner-workflow{padding:10px 0;margin-bottom:19px;}.desk-heading{margin-bottom:15px;}.expedition-planner .catalogue-row{padding:17px 0;}}
+/* Reserve notification space to prevent click targets shifting during a live update. */
+.expedition-planner .catalogue-feedback{min-height:28px;padding:5px 0;border-bottom:1px solid var(--desk-rule);}
+.expedition-planner .catalogue-feedback:not(:empty){padding:5px 0;}
+.expedition-planner .ticket-items #plan-message{min-height:17px;}
+.expedition-planner .plan-panel{overflow-anchor:none;}
