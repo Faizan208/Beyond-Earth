@@ -26,7 +26,7 @@
       <a href="planner.html">Planner</a>
       <a href="registration.html">Booking</a>
       <!-- Required inline JavaScript event handler; no second listener on this button. -->
-      <button class="begin-button" type="button" onclick="alert('Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')">Begin</button>
+      <button class="begin-button" type="button" onclick="alert('Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')">Welcome</button>
     </nav>
   </header>
         <div class="scene" aria-hidden="true">
@@ -79,7 +79,7 @@
           <div class="chapter-narrative" id="chapter-narrative" aria-live="polite">
             <h2 id="journey-headline">Discover worlds
 beyond the ordinary</h2>
-            <p id="journey-description">From the first signs of life to the vastness of the cosmos, discover the extraordinary worlds that inspire our night expeditions.</p>
+            <p id="journey-description">Discover the natural worlds that inspire our night expeditions.</p>
           </div>
           <a class="primary-action orbit-button" href="#expedition-index"><span>Explore destinations</span><span aria-hidden="true">↗</span></a>
         </div>
@@ -92,20 +92,20 @@ beyond the ordinary</h2>
         <div class="chapter-index" aria-hidden="true"><span id="chapter-number">01</span><span class="index-track"><i id="index-progress"></i></span><span>02</span></div>
         <a class="scroll-cue" id="scroll-cue" href="#chapter-two"><span id="cue-text">Scroll to discover</span><i aria-hidden="true"></i></a>
       </div>
-      <div id="chapter-two" class="chapter-anchor" aria-hidden="true"></div>
+      <div id="chapter-two" class="chapter-anchor" aria-hidden="true"></div><div id="chapter-ocean" class="chapter-anchor chapter-ocean" aria-hidden="true"></div><div id="chapter-planets" class="chapter-anchor chapter-planets" aria-hidden="true"></div><div id="chapter-cosmos" class="chapter-anchor chapter-cosmos" aria-hidden="true"></div>
     </section>
     <section class="destination-section atlas-section" id="journey" aria-labelledby="journey-title">
       <div class="atlas-shell" id="expedition-index">
-        <div class="atlas-top"><span>03 / FIELD GUIDE</span><span class="atlas-rule"></span><span>BEYOND EARTH &nbsp; / &nbsp; THE NIGHT ATLAS</span></div>
+        <div class="atlas-top"><span>03 / FIELD GUIDE</span><span class="atlas-rule"></span><span></span></div>
         <div class="atlas-intro" data-reveal>
           <h2 id="journey-title">LOOK <em>BEYOND.</em></h2>
-          <p>Another world is closer than you think. Find a guided expedition into Earth's extraordinary nights.</p>
+          <p>Explore our guided night expeditions.</p>
         </div>
         <div class="atlas-layout" id="destination-scene">
           <div class="atlas-map" aria-label="Illustrative expedition constellation">
             <div class="atlas-landscape" aria-hidden="true"></div>
             <div class="atlas-grid" aria-hidden="true"></div>
-            <div class="atlas-map-top"><span><i></i> EXPEDITION ATLAS</span><span id="atlas-map-count">01 / 03</span></div>
+            <div class="atlas-map-top"><span><i></i> NIGHT ATLAS</span><span id="atlas-map-count">01 / 03</span></div>
             <svg class="atlas-chart" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <g fill="none" stroke="#c4c9bf" stroke-opacity=".15" stroke-width=".7"><circle cx="300" cy="190" r="150"/><circle cx="300" cy="190" r="112"/><circle cx="300" cy="190" r="74"/><path d="M150 190H450M300 40V340M194 84L406 296M406 84L194 296"/><circle cx="300" cy="190" r="165" stroke-dasharray="1 8"/></g>
               <g id="atlas-stars" fill="#d1d5cc"></g>
@@ -113,10 +113,10 @@ beyond the ordinary</h2>
               <circle id="atlas-traveler" r="3" fill="#edf5df"/>
             </svg>
             <div class="atlas-nodes" id="atlas-nodes" role="group" aria-label="Select a tour from the constellation"></div>
-            <div class="atlas-map-bottom"><span id="atlas-coordinate">ASTRONOMY / COLLECTION 01</span><span>ILLUSTRATIVE STAR CHART<br>NOT A NAVIGATION MAP</span></div>
+            <div class="atlas-map-bottom"><span id="atlas-coordinate">ASTRONOMY / COLLECTION 01</span><span>Illustrative atlas</span></div>
           </div>
           <div class="atlas-side">
-            <div class="atlas-side-heading"><span>CHOOSE YOUR TERRAIN</span><span>01 — 03</span></div>
+            <div class="atlas-side-heading"><span>Collections</span><span>01 — 03</span></div>
             <div class="atlas-categories" role="group" aria-label="Expedition collections">
               <button class="collection-button is-active" type="button" data-category="Astronomy" aria-pressed="true"><span>01</span>Astronomy</button>
               <button class="collection-button" type="button" data-category="Adventure" aria-pressed="false"><span>02</span>Adventure</button>
@@ -129,7 +129,7 @@ beyond the ordinary</h2>
                 <div class="atlas-detail-label"><span id="atlas-tour-id">BE101</span><span id="atlas-tour-capacity"></span></div>
                 <h3 id="atlas-tour-name">Desert Stargazing</h3>
                 <p id="atlas-tour-desc"></p>
-                <div class="atlas-detail-footer"><div><span>FROM / PER PERSON</span><strong id="atlas-tour-price"></strong></div><a class="primary-action orbit-button" href="planner.html"><span>Plan my trip</span><span aria-hidden="true">↗</span></a></div>
+                <div class="atlas-detail-footer"><div><span>Per person</span><strong id="atlas-tour-price"></strong></div><a class="primary-action orbit-button" href="planner.html"><span>Plan my trip</span><span aria-hidden="true">↗</span></a></div>
               </article>
             </div>
           </div>
@@ -143,11 +143,9 @@ beyond the ordinary</h2>
       </div>
     </section>
   </main>
-  <footer class="final-footer">
-    <div class="footer-world" aria-hidden="true"></div>
-    <div class="footer-call"><p class="eyebrow">04 / YOUR NEXT HORIZON</p><h2>THE NIGHT<br>IS YOURS.</h2><p>Choose your experiences, build your itinerary and discover what lies beyond the ordinary.</p><a class="primary-action orbit-button" href="planner.html"><span>Build your expedition</span><span aria-hidden="true">↗</span></a></div>
-    <div class="footer-links"><a class="wordmark" href="index.html"><span>Beyond Earth</span><i aria-hidden="true"></i></a><nav aria-label="Footer navigation"><a href="#hero">Back to top ↑</a><a href="planner.html">Planner</a><a href="registration.html">Booking</a></nav><p class="js-note">JavaScript is required for the trip planner. If scripting is unavailable, contact <a href="mailto:bookings@beyondearth.example">bookings@beyondearth.example</a> (sample contact).</p><small>Beyond Earth · Night expeditions</small></div>
-  </footer>
+  <footer class="final-footer clean-footer" id="contact">
+<div class="footer-simple"><a class="footer-top" href="#hero">↑ Back to top</a><a class="wordmark" href="index.html"><span>Beyond Earth</span><i aria-hidden="true"></i></a><a href="planner.html">Plan your trip ↗</a></div>
+<p class="js-note">The trip planner requires JavaScript. If unavailable, contact <a href="mailto:bookings@beyondearth.example">bookings@beyondearth.example</a> (sample contact).</p></footer>
   <!-- Required embedded JavaScript for home summary calculations. -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {

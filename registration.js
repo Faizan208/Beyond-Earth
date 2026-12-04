@@ -9,12 +9,33 @@ function localToday() {
   return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 }
 field('preferred-date').min = localToday();
+let incoming = null, receipt = null;
+try {
+  const raw = new URLSearchParams(location.search).get('plan');
+  if (raw) {
+    const plan = JSON.parse(raw);
+    if (!Array.isArray(plan.items) || !plan.items.length || plan.items.length > tours.length || typeof plan.token !== 'string' || !/^BE-Q-[A-Z0-9]{10}$/.test(plan.token)) throw new Error('Invalid itinerary');
+    const seen = new Set(); let subtotal = 0; const rows = [];
+    for (const item of plan.items) {
+      const tour = tours.find(t => t.id === item.id);
+      if (!tour || seen.has(item.id) || !Number.isInteger(item.quantity) || item.quantity < (tour.overnight ? 2 : 1) || item.quantity > Math.min(tour.capacity,7)) throw new Error('Invalid itinerary');
+      seen.add(item.id); subtotal += tour.price * item.quantity; rows.push(tour.name + ' × ' + item.quantity);
+    }
+    const total = subtotal - (rows.length >= 3 ? Math.round(subtotal * 10) / 100 : 0) + 200;
+    incoming = {token:plan.token,rows,total,first:plan.items[0].id};
+    field('experience').value = incoming.first;
+    const panel=field('incoming-plan');panel.replaceChildren();
+    for(const row of rows){const p=document.createElement('p');p.textContent=row;panel.append(p);}
+    const strong=document.createElement('strong');strong.textContent='PKR '+total.toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});panel.append(strong);
+  }
+} catch(error) { console.log('Itinerary unavailable:',error.message); }
+
 function errorFor(id, text) {
   field(id + '-error').textContent = text;
   const controls = field(id) ? [field(id)] : Array.from(form.querySelectorAll('[name="' + id + '"]'));
   for (const control of controls) { control.classList.toggle('invalid', Boolean(text)); if (text) control.setAttribute('aria-invalid', 'true'); else control.removeAttribute('aria-invalid'); }
 }
-function clearFeedback() { for (const id of ids) errorFor(id, ''); field('confirmation').hidden = true; field('confirmation-details').replaceChildren(); }
+function clearFeedback() { receipt=null; field('booking-token').textContent='';  for (const id of ids) errorFor(id, ''); field('confirmation').hidden = true; field('confirmation-details').replaceChildren(); }
 function updateCount() { field('character-count').textContent = field('comments').value.length + ' / 200'; }
 function validateRequest() {
   const name = field('full-name').value.trim(), email = field('email').value.trim();
@@ -47,8 +68,14 @@ form.addEventListener('submit', event => {
   for (const [id, message] of Object.entries(result.errors)) errorFor(id, message);
   const first = Object.keys(result.errors)[0];
   if (first) { (field(first) || form.querySelector('[name="' + first + '"]')).focus(); return; }
-  showSummary(result.details);
+  const token=BEReceipts.token('R');
+  const details={...result.details};
+  if(incoming){details['Quotation token']=incoming.token;details['Selected experiences']=incoming.rows.join('; ');details['Quoted total']='PKR '+incoming.total.toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  receipt={token,details};field('booking-token').textContent=token;
+  showSummary(details);
+  alert('Your booking request is ready. Reference: '+token+'\nDownload your receipt to keep a copy.');
 });
+field('download-booking').addEventListener('click',()=>{if(receipt)BEReceipts.download('Booking request',receipt.token,Object.entries(receipt.details),'Request prepared locally. Not a confirmed reservation.');});
 form.addEventListener('reset', () => { clearFeedback(); field('character-count').textContent = '0 / 200'; });
 
 })();

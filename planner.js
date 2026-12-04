@@ -40,7 +40,7 @@ function message(text, error = false) {
   const el = byId('plan-message');
   el.textContent = text;
   el.classList.toggle('error', error);
-  el.style.color = error ? '#9b3029' : '#355b3b';
+  el.style.color = error ? '#eaa49a' : '#c5dfb7';
   const notice = byId('catalogue-feedback');
   notice.textContent = text;
   notice.classList.toggle('error', error);
@@ -76,17 +76,17 @@ function renderCatalogue() {
     const number = element('div', 'expedition-number', String(tours.indexOf(tour) + 1).padStart(2, '0'));
     number.setAttribute('aria-hidden', 'true');
     const copy = element('div', 'catalogue-copy');
-    copy.append(element('p', 'expedition-category', tour.category + ' / ' + tour.id), element('h3', '', tour.name), element('p', 'catalogue-description', tour.description), element('span', 'micro', 'Capacity: ' + tour.capacity + ' · ' + (tour.overnight ? 'Overnight · minimum 2' : 'Guided experience')));
+    copy.append(element('p', 'expedition-category', tour.category), element('h3', '', tour.name), element('p', 'catalogue-description', tour.description), element('span', 'micro', 'Capacity: ' + tour.capacity + (tour.overnight ? ' · Min. 2' : '')));
     const controls = element('div', 'catalogue-controls');
     const label = element('label', 'micro', 'Participants');
     const qty = element('input'); qty.type = 'number'; qty.min = minimumQuantity(tour); qty.max = maximumQuantity(tour); qty.step = 1; qty.value = minimumQuantity(tour); qty.id = 'qty-' + tour.id; label.htmlFor = qty.id;
-    const add = element('button', 'app-button', 'Add to plan +'); add.type = 'button'; add.dataset.add = tour.id;
+    const add = element('button', 'app-button', 'Add +'); add.type = 'button'; add.dataset.add = tour.id;
     add.addEventListener('click', () => addItem(tour, qty.value));
     const price = element('div', 'expedition-price');
     price.append(element('strong', 'tour-price', money(tour.price)), element('span', 'price-unit', 'per person'));
     const quantityField = element('div', 'quantity-field'); quantityField.append(label, qty);
     controls.append(quantityField, add);
-    card.append(number, copy, price, controls); container.append(card);
+    card.append(copy, price, controls); container.append(card);
   }
 }
 function checkBudget(total, raw) {
@@ -110,7 +110,9 @@ function updateBudget() {
   meter.style.width = percent + '%';
   meter.classList.toggle('over', valid && Math.round((Number(raw) - total) * 100) < 0);
 }
+let quoteToken = '';
 function renderPlan() {
+  quoteToken = selectedItems.length ? BEReceipts.token('Q') : ''; 
   const container = byId('selected-items'); container.replaceChildren();
   if (!selectedItems.length) container.append(element('p', 'empty-plan', 'Your itinerary is empty. Add an expedition to begin.'));
   for (const item of selectedItems) {
@@ -131,7 +133,17 @@ function renderPlan() {
   byId('desk-count').textContent = String(quote.distinct);
   for (const key of ['subtotal', 'discount', 'service', 'total']) byId(key).textContent = money(quote[key]);
   updateBudget();
+  byId('download-quote').disabled = !selectedItems.length;
+  byId('book-plan').href = selectedItems.length ? 'registration.html?plan=' + encodeURIComponent(JSON.stringify({items:selectedItems,token:quoteToken})) : 'registration.html';
 }
+byId('download-quote').addEventListener('click', () => {
+  if (!selectedItems.length) return;
+  const quote=calculateQuotation(selectedItems);
+  const rows=selectedItems.map(item=>{const tour=tours.find(t=>t.id===item.id);return [tour.name+' × '+item.quantity,money(tour.price*item.quantity)];});
+  rows.push(['Subtotal',money(quote.subtotal)],['Discount',money(quote.discount)],['Service charge',money(quote.service)],['Total',money(quote.total)]);
+  const raw=byId('budget').value; if(raw.trim()!=='' && Number.isFinite(Number(raw)) && Number(raw)>=0){rows.push(['Budget',money(Number(raw))],['Budget status',checkBudget(quote.total,raw).text]);}
+  BEReceipts.download('Expedition quotation',quoteToken,rows,'Estimate only. No payment or reservation has been made.');
+});
 byId('search').addEventListener('input', renderCatalogue);
 byId('category').addEventListener('change', renderCatalogue);
 byId('restore').addEventListener('click', () => { byId('search').value = ''; byId('category').value = ''; renderCatalogue(); });

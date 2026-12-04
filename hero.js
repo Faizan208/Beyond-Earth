@@ -22,6 +22,8 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   let width=0, height=0, stars=[], frame=0, visible=true;
   let progress=0, target=0, reveal=0, wanted=0;
+  const chapterKeys=['living','ocean','planets','galaxy'];
+  let chapterIndex=-1;
   let worldIndex=0, suppressPreview=false, swapping=false, swapTimer=0;
   let rx=50, ry=65, px=0, py=0, sx=0, sy=0, lastTime=0;
   const clamp = (n,min=0,max=1) => Math.max(min,Math.min(max,n));
@@ -40,6 +42,9 @@
   function updateTarget() {
     const offset=-timeline.getBoundingClientRect().top;
     target=clamp(offset/(height*1.04));
+    const next=clamp(Math.floor((offset/height-0.78)/0.67),0,3);
+    if(offset/height>=0.64 && next!==chapterIndex) selectScene(next);
+    if(offset/height<0.64) chapterIndex=-1;
     if(motion.matches) {progress=target; renderState();}
   }
   function drawStars(time) {
@@ -74,8 +79,8 @@
     orb.disabled=p>.15; orb.tabIndex=p>.15?-1:0;
     document.getElementById('chapter-number').textContent=active?'02':'01';
     document.getElementById('index-progress').style.width=`${p*100}%`;
-    cue.href=active?'#journey':'#chapter-two';
-    document.getElementById('cue-text').textContent=active?'Explore the destinations':'Scroll to discover';
+    cue.href=active?['#chapter-ocean','#chapter-planets','#chapter-cosmos','#journey'][Math.max(0,chapterIndex)]:'#chapter-two';
+    document.getElementById('cue-text').textContent=active?(chapterIndex===3?'Explore the destinations':'Next world'):'Scroll to discover';
 
   }
   const worldStories = {
@@ -84,21 +89,18 @@
     planets: ['Beyond our horizon', 'Look up from Earth. Our guided astronomy experiences bring distant planets and the night sky a little closer.'],
     galaxy: ['Into the infinite', 'Millions of distant stars fill the darkness. Follow the Milky Way through our stargazing and night-photography experiences.']
   };
-  for (const button of selector.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      const scene = button.dataset.scene;
-      for (const image of chapterFrames) image.classList.toggle('is-selected', image.dataset.scene === scene);
-      for (const control of selector.querySelectorAll('button')) {
-        const active = control === button;
-        control.classList.toggle('is-active', active);
-        control.setAttribute('aria-pressed', String(active));
-      }
-      document.getElementById('journey-headline').textContent = worldStories[scene][0];
-      document.getElementById('journey-description').textContent = worldStories[scene][1];
-      const copy = document.getElementById('chapter-narrative');
-      copy.classList.remove('world-enter'); void copy.offsetWidth; copy.classList.add('world-enter');
-    });
+  function selectScene(index) {
+    chapterIndex=index;const scene=chapterKeys[index];
+    for (const image of chapterFrames) image.classList.toggle('is-selected', image.dataset.scene === scene);
+    for (const control of selector.querySelectorAll('button')) {const active=control.dataset.scene===scene;control.classList.toggle('is-active',active);control.setAttribute('aria-pressed',String(active));}
+    document.getElementById('journey-headline').textContent=worldStories[scene][0];
+    document.getElementById('journey-description').textContent=worldStories[scene][1];
+    const copy=document.getElementById('chapter-narrative');copy.classList.remove('world-enter');void copy.offsetWidth;copy.classList.add('world-enter');
   }
+  for(const button of selector.querySelectorAll('button')) button.addEventListener('click',()=>{
+    const index=chapterKeys.indexOf(button.dataset.scene);selectScene(index);
+    window.scrollTo({top:timeline.offsetTop+height*(1.04+index*.67),behavior:'instant'});
+  });
   function tick(now) {
     frame=0; if(!visible||document.hidden)return;
     const dt=lastTime?Math.min(50,now-lastTime):16;lastTime=now;

@@ -1,16 +1,18 @@
-# Testing report — Beyond Earth
+# Testing report — Beyond Earth (minimal release)
 
-Final implementation, Chromium automated browser checks (1366 × 768 and 390 × 844, reduced motion). Direct local/HTTP navigation was blocked by browser policy; the test runner embedded the actual local HTML, CSS, JavaScript and image bytes. This verifies DOM behavior and layout, not real cross-page navigation or a second browser. All results below are actual recorded checks.
+**45/45 recorded Chromium checks passed.**
 
-**39 / 39 recorded checks passed.**
+Desktop 1366 × 768 and mobile 390 × 844, reduced motion. The browser policy blocked real local and intercepted HTTP navigation; the test runner embedded the exact source and assets. Actual PDF downloads were captured and opened with Poppler. The generated itinerary query string was supplied to the registration script during the handoff test. No real bookings were made.
 
-| Test / Input or action | Expected result | Actual result | Pass/Fail |
+| Test / Input or action | Expected | Actual | Result |
 |---|---|---|---|
 | Homepage statistics | 9 | 9 | PASS |
 | Minimum price | PKR 3,000 | PKR 3,000 | PASS |
 | Maximum price | PKR 12,000 | PKR 12,000 | PASS |
+| Welcome native alert | alert + Welcome | [('alert', 'Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')] | PASS |
 | Hero click | City selected | city | PASS |
 | Chapter selector | Into the infinite | Into the infinite | PASS |
+| Scroll world progression and reversal | life/ocean/planets/cosmos/planets/ocean/life | ['living', 'ocean', 'planets', 'galaxy', 'planets', 'ocean', 'living'] | PASS |
 | Atlas category | NATURE | NATURE | PASS |
 | 1. Empty plan | PKR 0.00 | PKR 0.00 | PASS |
 | Empty monetary values | All 0.00 | ['PKR 0.00', 'PKR 0.00', 'PKR 0.00'] | PASS |
@@ -36,9 +38,13 @@ Final implementation, Chromium automated browser checks (1366 × 768 and 390 × 
 | Cancel clear preserves plan | 3 | 3 | PASS |
 | Accept clear | PKR 0.00 | PKR 0.00 | PASS |
 | Empty plan zero budget | Exactly on budget | Exactly on budget · PKR 0.00 remaining. | PASS |
+| Quote PDF download | BE-Q token and valid PDF header | BE-Q-L73H26ZHAV.pdf | PASS |
+| Plan handoff (simulated URL parameter) | BE101 and 14,150 | Desert Stargazing × 2; ; Lunar Observation × 1; ; Night Wildlife Walk × 1; ; PKR 14,150.00 | PASS |
 | 11. Invalid form and past date | 7 errors and no confirmation | ['Enter your full name.', 'Enter a valid email address.', 'Enter a whole-number age between 16 and 65.', 'Choose today or a future date.', 'Select an expedition.', 'Choose a travel arrangement.', 'Select at least one preference.'] | PASS |
 | Live comment count | 21 / 200 | 21 / 200 | PASS |
+| Booking success native alert | alert with BE-R token | [('alert', 'Your booking request is ready. Reference: BE-R-6XT2DO8DMB\nDownload your receipt to keep a copy.')] | PASS |
 | 12a. Valid submission | Visible confirmation; literal comment | Full name; Sample Traveler; Email; traveler@example.com; Age; 16; Date; 2099-12-15; Expedition; Desert Stargazing; Arrangement; Group; Preferences; Guided transport; Comments; &lt;b&gt;Sample request&lt;/b&gt; | PASS |
+| Request PDF download | BE-R token and valid PDF header | BE-R-6XT2DO8DMB.pdf | PASS |
 | 12b. Reset | Hidden confirmation, 0 count, cleared errors | [False, '0 / 200'] | PASS |
 | Mobile width index.html | No horizontal overflow | {'scroll': 390, 'view': 390} | PASS |
 | Mobile width planner.html | No horizontal overflow | {'scroll': 390, 'view': 390} | PASS |
@@ -58,10 +64,11 @@ These are assistant-computed reference comparisons. The student must independent
 
 - Browser console: no JavaScript page errors observed during the recorded tests. Narrow-screen widths passed. Screenshots in `evidence/`.
 - HTML5 parse and local reference checks: see `evidence/html-local-checks.txt`. Full Nu/W3C validation and screenshots pending student verification.
-- Second browser, real local-file navigation, normal-motion quality, direct touch hardware and live GitHub Pages checks are pending. Do not record these as passed until tested.
+- Second browser, real local-file navigation, normal-motion quality, direct touch hardware and live GitHub Pages checks are pending. The plan handoff was verified by passing the generated URL parameter into the embedded registration page, not by navigating across local files. Do not record these as passed until tested.
 - Run the standalone loop example in the browser console; syntax and output were checked using Node during development only.
 - Final scripts use no Node dependencies, external libraries or server.
 
-## Planner redesign regression
 
-The original 39-check suite was rerun after the Expedition Desk redesign. An intermediate run missed a remove click, causing three dependent assertions to fail. Reserved live-feedback space and disabled quotation-panel scroll anchoring to reduce layout movement; the subsequent full run passed all 39 checks. The budget meter is supplemental; the numeric comparison remains authoritative. Updated screenshots are in `evidence/05-planner.png` and `evidence/mobile-planner.png`.
+## Receipt verification
+
+Both PDF files were downloaded through the browser and successfully opened and rendered with Poppler. The sample files use dummy details. Canvas-based PDFs are rasterized, not searchable text. The reference tokens are local random identifiers and are not server-side reservation numbers.

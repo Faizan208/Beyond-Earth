@@ -18,6 +18,12 @@
     "PASS"
   ],
   [
+    "Welcome native alert",
+    "alert + Welcome",
+    "[('alert', 'Welcome to Beyond Earth! Explore our night expeditions and plan your journey.')]",
+    "PASS"
+  ],
+  [
     "Hero click",
     "City selected",
     "city",
@@ -27,6 +33,12 @@
     "Chapter selector",
     "Into the infinite",
     "Into the infinite",
+    "PASS"
+  ],
+  [
+    "Scroll world progression and reversal",
+    "life/ocean/planets/cosmos/planets/ocean/life",
+    "['living', 'ocean', 'planets', 'galaxy', 'planets', 'ocean', 'living']",
     "PASS"
   ],
   [
@@ -180,6 +192,18 @@
     "PASS"
   ],
   [
+    "Quote PDF download",
+    "BE-Q token and valid PDF header",
+    "BE-Q-L73H26ZHAV.pdf",
+    "PASS"
+  ],
+  [
+    "Plan handoff (simulated URL parameter)",
+    "BE101 and 14,150",
+    "Desert Stargazing \u00d7 2\n\nLunar Observation \u00d7 1\n\nNight Wildlife Walk \u00d7 1\n\nPKR 14,150.00",
+    "PASS"
+  ],
+  [
     "11. Invalid form and past date",
     "7 errors and no confirmation",
     "['Enter your full name.', 'Enter a valid email address.', 'Enter a whole-number age between 16 and 65.', 'Choose today or a future date.', 'Select an expedition.', 'Choose a travel arrangement.', 'Select at least one preference.']",
@@ -192,9 +216,21 @@
     "PASS"
   ],
   [
+    "Booking success native alert",
+    "alert with BE-R token",
+    "[('alert', 'Your booking request is ready. Reference: BE-R-6XT2DO8DMB\\nDownload your receipt to keep a copy.')]",
+    "PASS"
+  ],
+  [
     "12a. Valid submission",
     "Visible confirmation; literal comment",
     "Full name\nSample Traveler\nEmail\ntraveler@example.com\nAge\n16\nDate\n2099-12-15\nExpedition\nDesert Stargazing\nArrangement\nGroup\nPreferences\nGuided transport\nComments\n<b>Sample request</b>",
+    "PASS"
+  ],
+  [
+    "Request PDF download",
+    "BE-R token and valid PDF header",
+    "BE-R-6XT2DO8DMB.pdf",
     "PASS"
   ],
   [
