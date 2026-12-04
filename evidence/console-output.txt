@@ -1,0 +1,19 @@
+Actual Chromium console output captured from embedded source.
+
+HOME
+[do...while] Record 1: Desert Stargazing
+[do...while] Record 2: Lunar Observation
+[do...while] Empty sample array: skipped by guard.
+[Home] Catalogue summary: 9 records; lowest PKR 3000; highest PKR 12000
+
+PLANNER
+[Planner] Ready: 9 expeditions, discount 10%, service charge PKR 200
+[while] BE101 not in selected items.
+[Planner] BE101: quantity 1; distinct items 1
+[while] Existing item BE101 found at index 0
+[Planner] BE101: quantity 2; distinct items 1
+
+BOOKING
+[Booking] Form ready.
+[Booking] Validation: 7 error(s).
+[Booking] Form reset.

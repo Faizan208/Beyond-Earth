@@ -4,11 +4,11 @@
 **Topic:** Travel Agency — Interactive Booking and Budget Planner  
 **Student:** Faizan Mukhtar · FA-24-BCS-415 · Section I (9)
 
-## Explanation (approximately 450 words)
+## Explanation
 
 Beyond Earth is a static travel-agency application for guided nighttime experiences. HTML provides the structure, including three linked pages, navigation, catalogue areas, labelled form controls and a confirmation summary. CSS provides a consistent monochrome visual identity, responsive layouts, focus states and visual feedback. JavaScript changes the interface through the DOM instead of requiring a server. The opening homepage uses Canvas, layered images and native animation to connect the visual identity with the travel catalogue. All journeys and prices are sample information. Imagined planetary scenes are artistic introductions, not real bookable space flights.
 
-JavaScript appears in three placements. The Home page contains an inline onclick handler on the Welcome button that calls alert(), and an embedded script that calculates the number of catalogue records and the minimum and maximum prices. The separate data.js file loads before the scripts that read its records. The planner and registration use external planner.js and registration.js files with addEventListener() for their interactions. The shared style.css file is linked on every page. The optional loop-practice.js is a separate console exercise.
+JavaScript appears in three placements. The Home page contains an inline onclick handler on the Welcome button that calls alert(), and an embedded script that calculates the number of catalogue records and the minimum and maximum prices. The separate data.js file loads before the scripts that read its records. The planner and registration use external planner.js and registration.js files with addEventListener() for their interactions. The shared style.css file is linked on every page. The separate loop-practice.js exercise runs automatically on Home.
 
 The catalogue is an array of nine objects across Astronomy, Adventure and Nature. Each record has a unique ID, name, category, price, capacity and description. Selected items form another array of objects storing the tour ID and quantity. renderCatalogue() filters records and creates interface elements. A while loop in findSelectedIndex() searches the selection before adding a tour, so duplicate IDs update quantities instead of creating additional rows. A for loop in calculateQuotation() totals the selected costs. The separate do...while example guards against an empty array because the loop body executes before its condition is checked. Array methods include filter(), find(), push() and splice().
 
@@ -18,7 +18,7 @@ The additional business rule requires at least two participants for overnight ex
 
 ## Run
 
-Extract the entire project and open `index.html` in a browser. No dependencies, server, or installation are required. `planner.html` and `registration.html` are linked from the home page. For the independent loop demonstration, run `node loop-practice.js` if Node is already available, or paste the file into the browser developer console; Node is not an application dependency.
+Extract the entire project and open `index.html` in a browser. No dependencies, server, or installation are required. `planner.html` and `registration.html` are linked from the home page. Press F12, select Console, enable Info/Log messages and refresh Home to see the do...while example and catalogue statistics. Add the same tour twice on Planner to see the while lookup. Booking logs validation counts and reset actions without logging customer details.
 
 ## Assistance declaration — review and personalize before submission
 
@@ -29,3 +29,5 @@ See `TESTING.md`, `DESIGN-NOTE.md`, `DEVELOPMENT.md`, `DOM-TREE.md`, `SUBMISSION
 ### Final revision notes
 
 Click **Welcome** in the Home header for the native alert, **Clear plan** for the native confirmation, or **Submit request** with valid booking details for the native success alert. The footer is shared by all three pages; focus rings were removed while non-border keyboard cues and error borders remain.
+
+Both registration fieldsets now have complete borders, visible legends and explicit label associations. The separate console demonstration is automatically loaded by Home. See `REQUIREMENTS-AUDIT.md` for rubric coverage and remaining student responsibilities.

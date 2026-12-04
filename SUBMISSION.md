@@ -2,7 +2,7 @@
 
 ## Included
 - Three linked HTML pages, shared CSS, data.js, planner.js, registration.js, cinematic scripts, receipts.js and local assets.
-- Standalone do...while exercise, README explanation and draft assistance declaration, design-note worksheet, DOM tree and development log.
+- Automatically loaded standalone do...while exercise, README explanation and draft assistance declaration, design-note worksheet, DOM tree and development log.
 - Actual automated test output, two sample PDF receipts and screenshots of planner, errors, valid confirmation and mobile layouts. Local HTML5 parsing and file-reference checks are provided.
 
 ## Student actions required before submission

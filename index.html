@@ -8,6 +8,7 @@
   <title>Beyond Earth — The extraordinary begins after dark</title>
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
+  <script src="loop-practice.js" defer></script>
   <script src="hero.js" defer></script>
   <script src="destinations.js" defer></script>
 </head>
@@ -163,6 +164,7 @@ beyond the ordinary</h2>
       document.getElementById('tour-count').textContent = String(tours.length);
       document.getElementById('lowest-price').textContent = tours.length ? 'PKR ' + lowest.toLocaleString('en-PK') : 'PKR 0';
       document.getElementById('highest-price').textContent = 'PKR ' + highest.toLocaleString('en-PK');
+      console.log('[Home] Catalogue summary:', tours.length + ' records; lowest PKR ' + (tours.length ? lowest : 0) + '; highest PKR ' + highest);
     });
   </script>
 </body>

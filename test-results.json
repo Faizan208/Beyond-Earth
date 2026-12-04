@@ -194,7 +194,7 @@
   [
     "Quote PDF download",
     "BE-Q token and valid PDF header",
-    "BE-Q-79ADYZUFUM.pdf",
+    "BE-Q-CGOCG4RICC.pdf",
     "PASS"
   ],
   [
@@ -218,7 +218,7 @@
   [
     "Booking success native alert",
     "alert with BE-R token",
-    "[('alert', 'Your booking request is ready. Reference: BE-R-0LF04YN6VP\\nDownload your receipt to keep a copy.')]",
+    "[('alert', 'Your booking request is ready. Reference: BE-R-TX9YTSPCJB\\nDownload your receipt to keep a copy.')]",
     "PASS"
   ],
   [
@@ -230,7 +230,7 @@
   [
     "Request PDF download",
     "BE-R token and valid PDF header",
-    "BE-R-0LF04YN6VP.pdf",
+    "BE-R-TX9YTSPCJB.pdf",
     "PASS"
   ],
   [

@@ -19,9 +19,13 @@ function validateQuantity(tour, raw) {
 function findSelectedIndex(id) {
   let i = 0;
   while (i < selectedItems.length) {
-    if (selectedItems[i].id === id) return i;
+    if (selectedItems[i].id === id) {
+      console.log('[while] Existing item ' + id + ' found at index ' + i);
+      return i;
+    }
     i++;
   }
+  console.log('[while] ' + id + ' not in selected items.');
   return -1;
 }
 function calculateQuotation(items) {
@@ -60,6 +64,7 @@ function addItem(tour, raw) {
     else selectedItems[index].quantity = next;
     renderPlan();
     message(tour.name + ' added to your itinerary.');
+    console.log('[Planner] ' + tour.id + ': quantity ' + next + '; distinct items ' + selectedItems.length);
   } catch (error) { message(error.message, true); }
 }
 function matchingTours(name, category) {
@@ -150,5 +155,6 @@ byId('restore').addEventListener('click', () => { byId('search').value = ''; byI
 byId('budget').addEventListener('input', updateBudget);
 byId('clear-plan').addEventListener('click', () => { if (confirm('Clear your entire itinerary?')) { selectedItems.splice(0, selectedItems.length); renderPlan(); message('Itinerary cleared.'); } });
 renderCatalogue(); renderPlan();
+console.log('[Planner] Ready: ' + tours.length + ' expeditions, discount ' + (discountRate * 100) + '%, service charge PKR ' + serviceCharge);
 
 })();

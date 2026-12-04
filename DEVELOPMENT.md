@@ -42,3 +42,10 @@ Actual visual defect: the initial redesign inherited older planner-specific styl
 ## Final polish
 
 Made the Home welcome action visually prominent, removed decorative focus outlines (retaining non-border keyboard cues and validation errors), clarified the Clear plan label, and unified the footer across all three pages. Confirmed the original 45 regression checks and nine additional targeted checks. Direct local navigation remains unverified in this environment.
+
+## Final audit revision — actual corrections
+
+- **Fieldset borders:** Screenshot showed a horizontal rule rather than a full fieldset. Cause: `.minimal-app .booking-form-panel fieldset` set `border:0` and only `border-top`. Replaced it with a complete 1px border, added padding and explicit IDs/labels. Chromium measured all four borders as 1px on both groups and verified 2 radio buttons, 3 checkboxes and labels. Mobile width remained 390px.
+- **Missing console output:** The standalone `loop-practice.js` was not included on Home. Added a deferred script link, automatic two-record do...while exercise and guarded empty-array example. Added meaningful lookup and validation logs, without printing customer details. Browser logs verified in `evidence/console-output.txt`.
+- **Scope integration mistake:** Before linking the exercise, reproduced that the old global `printSamples` function overwrote a pre-existing global helper in an isolated JavaScript VM. Wrapped the exercise in an immediately invoked function, keeping its function and loop index local. The same collision test now preserves the helper. This was a reproduced integration risk, not a failure observed on the prior public page; see `evidence/scope-check.txt`.
+- All 45 regression checks, 9 polish checks and 8 new audit checks passed in embedded Chromium. Source syntax and local HTML checks also passed.

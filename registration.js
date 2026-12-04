@@ -67,6 +67,7 @@ form.addEventListener('submit', event => {
   const result = validateRequest();
   for (const [id, message] of Object.entries(result.errors)) errorFor(id, message);
   const first = Object.keys(result.errors)[0];
+  console.log('[Booking] Validation: ' + Object.keys(result.errors).length + ' error(s).');
   if (first) { (field(first) || form.querySelector('[name="' + first + '"]')).focus(); return; }
   const token=BEReceipts.token('R');
   const details={...result.details};
@@ -76,6 +77,7 @@ form.addEventListener('submit', event => {
   alert('Your booking request is ready. Reference: '+token+'\nDownload your receipt to keep a copy.');
 });
 field('download-booking').addEventListener('click',()=>{if(receipt)BEReceipts.download('Booking request',receipt.token,Object.entries(receipt.details),'Request prepared locally. Not a confirmed reservation.');});
-form.addEventListener('reset', () => { clearFeedback(); field('character-count').textContent = '0 / 200'; });
+form.addEventListener('reset', () => { clearFeedback(); field('character-count').textContent = '0 / 200'; console.log('[Booking] Form reset.'); });
+console.log('[Booking] Form ready.');
 
 })();

@@ -1,0 +1,5 @@
+Isolated JavaScript scope reproduction (Node VM; not a website dependency).
+Preexisting global printSamples helper provided before loading each script.
+Original Final-Polished loop-practice.js: helper overwritten (FAIL).
+Audited loop-practice.js: existing helper preserved (PASS).
+The original standalone script was not linked into the homepage, so this is an integration reproduction, not a claim of an observed runtime failure on the old public page.
