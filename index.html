@@ -94,33 +94,44 @@ beyond the ordinary</h2>
       </div>
       <div id="chapter-two" class="chapter-anchor" aria-hidden="true"></div>
     </section>
-    <section class="destination-section" id="journey" aria-labelledby="journey-title">
-      <div class="destination-scene" id="destination-scene">
-        <div class="destination-landscape" aria-hidden="true"></div>
-        <div class="destination-shade" aria-hidden="true"></div>
-        <div class="destination-content">
-          <div class="destination-topline"><span>03 / THE WORLD AFTER DARK</span><span>BEYOND EARTH &nbsp; / &nbsp; FIELD NOTES</span></div>
-          <div class="destination-copy" data-reveal>
-            <p class="eyebrow">THE NIGHT IS A WORLD OF ITS OWN.</p>
-            <h2 id="journey-title"><span>LOOK</span><span>BEYOND.</span></h2>
-            <p class="destination-intro">You don't need to leave Earth to discover another world. Follow the stars, walk beneath the moon, and experience the familiar in an extraordinary new light.</p>
-            <a class="primary-action orbit-button" href="#expedition-index"><span>Discover our expeditions</span><span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="destination-bottomline"><span>01 / NIGHTSCAPES</span><span class="landscape-caption">A concept landscape &nbsp;·&nbsp; Desert beneath the Milky Way</span></div>
+    <section class="destination-section atlas-section" id="journey" aria-labelledby="journey-title">
+      <div class="atlas-shell" id="expedition-index">
+        <div class="atlas-top"><span>03 / FIELD GUIDE</span><span class="atlas-rule"></span><span>BEYOND EARTH &nbsp; / &nbsp; THE NIGHT ATLAS</span></div>
+        <div class="atlas-intro" data-reveal>
+          <h2 id="journey-title">LOOK <em>BEYOND.</em></h2>
+          <p>Another world is closer than you think. Find a guided expedition into Earth's extraordinary nights.</p>
         </div>
-      </div>
-      <div class="expedition-index" id="expedition-index">
-        <div class="index-heading" data-reveal><p class="eyebrow">THE EXPEDITION INDEX</p><h3>Find your kind of night.</h3><p>Three ways to explore the world after dark. Choose a collection to discover guided experiences, then build your own trip and budget in the planner.</p></div>
-        <div class="expedition-browser" data-reveal>
-          <div class="collection-menu" role="group" aria-label="Expedition collections">
-            <button class="collection-button is-active" type="button" data-category="Astronomy" aria-pressed="true"><span class="collection-number">01</span><span>Astronomy<small>Follow the stars</small></span><span class="collection-arrow" aria-hidden="true">↗</span></button>
-            <button class="collection-button" type="button" data-category="Adventure" aria-pressed="false"><span class="collection-number">02</span><span>Adventure<small>Go a little further</small></span><span class="collection-arrow" aria-hidden="true">↗</span></button>
-            <button class="collection-button" type="button" data-category="Nature" aria-pressed="false"><span class="collection-number">03</span><span>Nature<small>Meet the living night</small></span><span class="collection-arrow" aria-hidden="true">↗</span></button>
+        <div class="atlas-layout" id="destination-scene">
+          <div class="atlas-map" aria-label="Illustrative expedition constellation">
+            <div class="atlas-landscape" aria-hidden="true"></div>
+            <div class="atlas-grid" aria-hidden="true"></div>
+            <div class="atlas-map-top"><span><i></i> EXPEDITION ATLAS</span><span id="atlas-map-count">01 / 03</span></div>
+            <svg class="atlas-chart" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <g fill="none" stroke="#c4c9bf" stroke-opacity=".15" stroke-width=".7"><circle cx="300" cy="190" r="150"/><circle cx="300" cy="190" r="112"/><circle cx="300" cy="190" r="74"/><path d="M150 190H450M300 40V340M194 84L406 296M406 84L194 296"/><circle cx="300" cy="190" r="165" stroke-dasharray="1 8"/></g>
+              <g id="atlas-stars" fill="#d1d5cc"></g>
+              <path id="atlas-route" d="M144 225 Q202 120 292 130 T452 102" fill="none" stroke="#d5dec9" stroke-width="1.25" stroke-dasharray="4 7" stroke-linecap="round"/>
+              <circle id="atlas-traveler" r="3" fill="#edf5df"/>
+            </svg>
+            <div class="atlas-nodes" id="atlas-nodes" role="group" aria-label="Select a tour from the constellation"></div>
+            <div class="atlas-map-bottom"><span id="atlas-coordinate">ASTRONOMY / COLLECTION 01</span><span>ILLUSTRATIVE STAR CHART<br>NOT A NAVIGATION MAP</span></div>
           </div>
-          <div class="collection-detail" id="collection-detail">
-            <div class="collection-label"><span id="collection-title">ASTRONOMY</span><span id="collection-count" aria-live="polite"></span></div>
-            <ul class="tour-list" id="destination-tours" aria-live="polite"></ul>
-            <a class="primary-action orbit-button" href="planner.html"><span>Build your expedition</span><span aria-hidden="true">↗</span></a>
+          <div class="atlas-side">
+            <div class="atlas-side-heading"><span>CHOOSE YOUR TERRAIN</span><span>01 — 03</span></div>
+            <div class="atlas-categories" role="group" aria-label="Expedition collections">
+              <button class="collection-button is-active" type="button" data-category="Astronomy" aria-pressed="true"><span>01</span>Astronomy</button>
+              <button class="collection-button" type="button" data-category="Adventure" aria-pressed="false"><span>02</span>Adventure</button>
+              <button class="collection-button" type="button" data-category="Nature" aria-pressed="false"><span>03</span>Nature</button>
+            </div>
+            <div class="collection-detail" id="collection-detail">
+              <div class="collection-label"><span id="collection-title">ASTRONOMY</span><span id="collection-count" aria-live="polite"></span></div>
+              <ul class="tour-list atlas-tour-list" id="destination-tours"></ul>
+              <article class="atlas-detail" aria-live="polite" aria-atomic="true">
+                <div class="atlas-detail-label"><span id="atlas-tour-id">BE101</span><span id="atlas-tour-capacity"></span></div>
+                <h3 id="atlas-tour-name">Desert Stargazing</h3>
+                <p id="atlas-tour-desc"></p>
+                <div class="atlas-detail-footer"><div><span>FROM / PER PERSON</span><strong id="atlas-tour-price"></strong></div><a class="primary-action orbit-button" href="planner.html"><span>Plan my trip</span><span aria-hidden="true">↗</span></a></div>
+              </article>
+            </div>
           </div>
         </div>
         <dl class="summary destination-summary" aria-label="Catalogue summary" data-reveal>
