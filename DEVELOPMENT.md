@@ -1,0 +1,28 @@
+# Development log — actual AI-assisted project history
+
+The entries below are based on the saved revisions and browser evidence, not a fabricated account of the student's independent work.
+
+| Stage | Change and verification |
+|---|---|
+| 1 — Phase 1 R3 | Approved hero with independent moon, stars, sphere artwork, hover and seven click states. Reversible scroll transitions and responsive layout tested in Chromium. |
+| 2 — Phase 2 R2 | Redesigned second scene into a monochrome world explorer with four interactive selectors. Kept the opening scene and restored the selected opening world on reverse scroll. |
+| 3 — Phase 3 Atlas | Replaced the generic desert banner and separate catalogue with an interactive constellation atlas. Tested categories, markers and statistics at desktop and mobile widths. |
+| 4 — Final implementation | Added a customer-facing closing section, complete planner, registration, standalone loop exercise, documentation and browser evidence. Re-ran required cases after final changes. |
+
+## Actual defects and corrections
+
+1. **Unwanted halo behind opening orb (Phase 1 screenshot feedback).** The earlier reconstructed background contained a blurred region that looked like an artificial sphere shadow. Rebuilt the background and retained separate orb and sky layers. Later opening screenshots show the corrected composition; user subsequently approved Phase 1 R3.
+2. **Flat city and galaxy reveal (Phase 1 R2 screenshot feedback).** Procedural interior elements looked pasted over the sphere. Replaced them with complete integrated photorealistic orb images, aligned their edges and retained smooth transitions. Subsequent user feedback approved the improved assets and Phase 1 R3 interaction.
+3. **Quotation panel position in full-page evidence (final browser check).** A sticky panel appeared far below the catalogue heading when capturing the page after adding items. Changed `.plan-panel` to static positioning with start alignment; re-ran functional and mobile tests and captured updated evidence.
+
+## Design decision changed
+
+The initial destination section used an ordinary full-bleed desert banner followed by a list. Feedback identified the design as generic. The atlas instead provides selectable collections, a visual route and live detail panel; the catalogue remains the data source and no arbitrary travel destinations are added.
+
+## Scope decision
+
+Planner and registration helpers were initially top-level declarations in their separate scripts. They are now enclosed in per-page functions so only the shared catalogue is common across scripts, preventing accidental name collisions. Temporary quotation values and loop counters are function-local. This is a real scope correction to the design; an actual runtime scope failure was not observed. The student should document any scope-related mistake they personally encounter and correct, rather than invent one.
+
+## Version history and independent review
+
+Saved revisions are committed into a reconstructed Git history if the included `.git` directory is retained. Commits describe actual saved builds, not independently authored student work. Review and make your own meaningful commit after testing/adapting the code. Record the actual symptom, cause, correction and retest of any additional bugs encountered. The assistant's browser tests are documented in `TESTING.md`.

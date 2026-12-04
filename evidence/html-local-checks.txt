@@ -1,0 +1,23 @@
+LOCAL HTML5 PARSER AND REFERENCE CHECKS
+Not a W3C/Nu conformance validation. No external validator invoked.
+
+index.html
+  HTML5 parse errors: 0
+  Duplicate IDs: []
+  Missing local file references: []
+  Missing label targets: []
+  PASS (local checks)
+
+planner.html
+  HTML5 parse errors: 0
+  Duplicate IDs: []
+  Missing local file references: []
+  Missing label targets: []
+  PASS (local checks)
+
+registration.html
+  HTML5 parse errors: 0
+  Duplicate IDs: []
+  Missing local file references: []
+  Missing label targets: []
+  PASS (local checks)

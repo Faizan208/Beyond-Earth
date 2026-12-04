@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan your expedition | Beyond Earth</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="site-header"><a class="wordmark" href="index.html"><span>Beyond Earth</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="planner.html">Planner</a><a href="registration.html">Booking</a></nav></header>
-<main class="placeholder"><p class="eyebrow">BEYOND EARTH / PHASE 1 PREVIEW</p><h1>Plan your expedition</h1><p class="intro">The interactive tour catalogue, quantity selection, quotation and budget checker will be built after hero approval.</p><a class="primary-action" href="index.html">Return to the hero</a></main>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Expedition planner | Beyond Earth</title><link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="planner.js" defer></script></head>
+<body class="application-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="index.html"><span>Beyond Earth</span><i aria-hidden="true"></i></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="planner.html" aria-current="page">Planner</a><a href="registration.html">Booking</a></nav></header>
+<main id="main" class="app-main">
+<div class="app-intro"><p class="eyebrow">FIELD GUIDE / 01</p><h1>Plan your night.</h1><p>Choose guided experiences, set participant counts and compare your quotation with your budget. All prices are in PKR.</p></div>
+<div class="planner-layout">
+<section class="catalogue-panel" aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">Expedition catalogue</h2><div class="filter-row"><div><label for="search">Search by name</label><input id="search" type="search" placeholder="e.g. desert"></div><div><label for="category">Collection</label><select id="category"><option value="">All collections</option><option>Astronomy</option><option>Adventure</option><option>Nature</option></select></div><button id="restore" class="quiet-button" type="button">Restore list</button></div><p id="catalogue-status" class="micro" role="status"></p><div id="catalogue"></div></section>
+<section class="plan-panel" aria-labelledby="plan-heading"><p class="eyebrow">YOUR ITINERARY</p><h2 id="plan-heading">Selected experiences</h2><p class="micro">10% off three distinct experiences. PKR 200 service charge per non-empty plan. Overnight trips require at least two participants; each quantity is capped at 7 or available capacity, whichever is lower.</p><div id="selected-items"></div><p id="plan-message" role="status" class="feedback"></p><dl class="quotation"><div><dt>Distinct experiences</dt><dd id="distinct">0</dd></div><div><dt>Subtotal</dt><dd id="subtotal">PKR 0.00</dd></div><div><dt>Discount (10%)</dt><dd id="discount">PKR 0.00</dd></div><div><dt>Service charge</dt><dd id="service">PKR 0.00</dd></div><div class="total"><dt>Final total</dt><dd id="total">PKR 0.00</dd></div></dl><div class="budget-block"><label for="budget">Your budget (PKR)</label><input id="budget" type="number" min="0" step="0.01" placeholder="Enter your budget"><p id="budget-result" class="feedback" role="status"></p></div><div class="app-actions"><button type="button" class="quiet-button" id="clear-plan">Clear plan</button><a class="app-button" href="registration.html">Request booking ↗</a></div></section>
+</div></main><footer class="site-footer"><span>BEYOND EARTH / NIGHT EXPEDITIONS</span><a href="index.html">Return home ↑</a></footer>
+</body></html>
