@@ -40,7 +40,10 @@ function message(text, error = false) {
   const el = byId('plan-message');
   el.textContent = text;
   el.classList.toggle('error', error);
-  el.style.color = error ? '#ffb6a8' : '#c7e1ad';
+  el.style.color = error ? '#9b3029' : '#355b3b';
+  const notice = byId('catalogue-feedback');
+  notice.textContent = text;
+  notice.classList.toggle('error', error);
 }
 function element(tag, className, text) {
   const el = document.createElement(tag);
@@ -70,15 +73,20 @@ function renderCatalogue() {
   byId('catalogue-status').textContent = matches.length ? matches.length + ' expedition(s) available' : 'No matching expeditions. Try another search or restore the list.';
   for (const tour of matches) {
     const card = element('article', 'catalogue-row');
+    const number = element('div', 'expedition-number', String(tours.indexOf(tour) + 1).padStart(2, '0'));
+    number.setAttribute('aria-hidden', 'true');
     const copy = element('div', 'catalogue-copy');
-    copy.append(element('p', 'micro', tour.id + ' / ' + tour.category), element('h3', '', tour.name), element('p', 'catalogue-description', tour.description), element('span', 'micro', 'Capacity: ' + tour.capacity + ' · ' + (tour.overnight ? 'Overnight · minimum 2' : 'Guided experience')));
+    copy.append(element('p', 'expedition-category', tour.category + ' / ' + tour.id), element('h3', '', tour.name), element('p', 'catalogue-description', tour.description), element('span', 'micro', 'Capacity: ' + tour.capacity + ' · ' + (tour.overnight ? 'Overnight · minimum 2' : 'Guided experience')));
     const controls = element('div', 'catalogue-controls');
     const label = element('label', 'micro', 'Participants');
     const qty = element('input'); qty.type = 'number'; qty.min = minimumQuantity(tour); qty.max = maximumQuantity(tour); qty.step = 1; qty.value = minimumQuantity(tour); qty.id = 'qty-' + tour.id; label.htmlFor = qty.id;
-    const add = element('button', 'app-button', 'Add +'); add.type = 'button'; add.dataset.add = tour.id;
+    const add = element('button', 'app-button', 'Add to plan +'); add.type = 'button'; add.dataset.add = tour.id;
     add.addEventListener('click', () => addItem(tour, qty.value));
-    controls.append(element('strong', 'tour-price', money(tour.price)), label, qty, add);
-    card.append(copy, controls); container.append(card);
+    const price = element('div', 'expedition-price');
+    price.append(element('strong', 'tour-price', money(tour.price)), element('span', 'price-unit', 'per person'));
+    const quantityField = element('div', 'quantity-field'); quantityField.append(label, qty);
+    controls.append(quantityField, add);
+    card.append(number, copy, price, controls); container.append(card);
   }
 }
 function checkBudget(total, raw) {
@@ -94,6 +102,13 @@ function updateBudget() {
   output.textContent = result.text;
   output.classList.toggle('error', result.state === 'error');
   output.classList.toggle('success', result.state === 'success');
+  const raw = byId('budget').value;
+  const total = calculateQuotation(selectedItems).total;
+  const valid = raw.trim() !== '' && Number.isFinite(Number(raw)) && Number(raw) >= 0;
+  const percent = !valid ? 0 : Number(raw) === 0 ? (total > 0 ? 100 : 0) : Math.min(100, total / Number(raw) * 100);
+  const meter = byId('budget-fill');
+  meter.style.width = percent + '%';
+  meter.classList.toggle('over', valid && Math.round((Number(raw) - total) * 100) < 0);
 }
 function renderPlan() {
   const container = byId('selected-items'); container.replaceChildren();
@@ -113,6 +128,7 @@ function renderPlan() {
   }
   const quote = calculateQuotation(selectedItems);
   byId('distinct').textContent = String(quote.distinct);
+  byId('desk-count').textContent = String(quote.distinct);
   for (const key of ['subtotal', 'discount', 'service', 'total']) byId(key).textContent = money(quote[key]);
   updateBudget();
 }
